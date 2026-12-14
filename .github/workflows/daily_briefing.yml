@@ -1,0 +1,62 @@
+name: Daily U.S. Economy & Market Briefing
+
+on:
+  schedule:
+    # Runs at 11:30 UTC (7:30 AM EDT) and 12:30 UTC (7:30 AM EST) Monday-Friday.
+    # The DST guard step below ensures it only executes during the 7:00 AM hour in America/New_York.
+    - cron: "30 11 * * 1-5"
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  send-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if it is 7 AM ET (handles Daylight Saving Time)
+        id: time_check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$(TZ=America/New_York date +%H)" = "07" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.time_check.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.time_check.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        if: steps.time_check.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Generate briefing and send Gmail
+        if: steps.time_check.outputs.run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: python src/generate_briefing.py
+
+      - name: Commit and push updated website data
+        if: steps.time_check.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/briefings.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily briefing ($(TZ=America/New_York date +%Y-%m-%d))"
+            git push
+          fi
