@@ -1,0 +1,36 @@
+[
+  {
+    "date": "2026-12-12",
+    "headline": "Fed Hikes Rates as Inflation Stays Sticky and Oil Drops",
+    "summary": "Three major developments drove the U.S. economy and markets this week. First, on Wednesday, the Federal Reserve unanimously raised its benchmark interest rate by 0.25 percentage points to 4.00%–4.25% and signaled at least two more hikes in 2027, citing persistently high inflation despite White House calls for cuts. Second, Thursday’s November CPI report showed headline prices dipping 0.1% month-over-month on cheaper energy, though annual inflation remains elevated at 3.7% as groceries and shelter rose. Third, U.S. stocks ended a volatile week lower—Dow down 3.5%, S&P 500 down 3.1%, and Nasdaq down 2.5%—amid rate-hike and AI-profitability jitters. On Friday, however, chipmakers rebounded (Nasdaq +1.1%, S&P 500 +0.3%), while WTI oil tumbled 6% to roughly $77 per barrel on Middle East de-escalation hopes, lifting airlines and weighing on energy shares.",
+    "takeaways": [
+      {
+        "title": "Higher-for-Longer Borrowing Costs",
+        "detail": "With the Fed signaling more rate hikes in 2027, borrowing costs for households and businesses will stay elevated, squeezing consumer budgets and corporate financing."
+      },
+      {
+        "title": "Resilient Growth Despite Sticky Core Costs",
+        "detail": "Falling energy prices cooled headline CPI, but groceries and shelter kept rising. Strong capital investment led the Fed to upgrade U.S. GDP growth forecasts to 2.9% for 2026 and 2.5% for 2027."
+      },
+      {
+        "title": "Stock Market Rotation & Bond Competition",
+        "detail": "Higher rate expectations are pressuring richly valued tech stocks while lower oil lifts airlines and hurts energy shares. Elevated 10-year Treasury yields (~4.90%) also compete with equities."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Reuters: Fed raises rates, sees more hikes coming",
+        "url": "https://www.reuters.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-2026-12-09/"
+      },
+      {
+        "title": "Yahoo Finance: Inflation Eased, but the Fed Raised Rates",
+        "url": "https://finance.yahoo.com/economy/articles/inflation-eased-fed-raised-rates-165100694.html"
+      },
+      {
+        "title": "Investopedia: Markets News, Dec. 11, 2026",
+        "url": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12112026-12366899"
+      }
+    ],
+    "generated_at_utc": "2026-12-12T12:30:00+00:00"
+  }
+]
