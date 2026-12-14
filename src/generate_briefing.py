@@ -71,7 +71,7 @@ def generate_briefing_with_gemini(articles: list[dict], today_str: str) -> dict:
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
     articles_text = "\n\n".join(
