@@ -101,16 +101,16 @@ Return ONLY valid JSON (no markdown code fences) matching this exact schema:
   "summary": "A brief summary of what is happening (~150 words, between 135 and 165 words) covering the three biggest news updates and how they relate to the U.S. stock market.",
   "takeaways": [
     {{
-      "title": "Short 3-6 word takeaway title",
-      "detail": "1-2 sentences explaining how this impacts the American economy and/or stock market."
+      "title": "Short 3-6 word plain-English takeaway title",
+      "detail": "1-2 simple, jargon-free sentences explaining what this means in everyday terms for regular people, businesses, or the stock market."
     }},
     {{
-      "title": "Short 3-6 word takeaway title",
-      "detail": "1-2 sentences explaining how this impacts the American economy and/or stock market."
+      "title": "Short 3-6 word plain-English takeaway title",
+      "detail": "1-2 simple, jargon-free sentences explaining what this means in everyday terms for regular people, businesses, or the stock market."
     }},
     {{
-      "title": "Short 3-6 word takeaway title",
-      "detail": "1-2 sentences explaining how this impacts the American economy and/or stock market."
+      "title": "Short 3-6 word plain-English takeaway title",
+      "detail": "1-2 simple, jargon-free sentences explaining what this means in everyday terms for regular people, businesses, or the stock market."
     }}
   ],
   "sources": [
@@ -124,6 +124,7 @@ Return ONLY valid JSON (no markdown code fences) matching this exact schema:
 Rules:
 - Base everything strictly on the provided news items. Do not invent numbers or events.
 - Keep the summary around 150 words.
+- Write the three takeaways in plain, easy-to-understand everyday English. Avoid dense Wall Street jargon (or briefly explain any technical term in simple words) and focus on the real-world impact on prices, jobs, borrowing costs, or stock prices.
 - Include 3 to 5 relevant sources from the provided list.
 """
 
