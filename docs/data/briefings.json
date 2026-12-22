@@ -1,5 +1,47 @@
 [
   {
+    "headline": "Fed Rate Warnings, Bank Rules, and Consumer Caution",
+    "summary": "U.S. financial markets are navigating shifting interest rate expectations, steady banking regulations, and signs of cautious consumer demand heading into the end of the year. New York Fed President Williams warned that artificial intelligence is generating economic demand that pushes prices higher, meaning higher interest rates will likely be required. That warning comes as the Federal Reserve rethinks how it signals future policy and what might replace its dot plot. Meanwhile, the Federal Reserve Board announced that additional capital requirements for the largest and most complex banks will stay at 2026 levels through December 31, 2027, until revised final rules take effect, giving major financial stocks near-term regulatory certainty. Elsewhere, despite booming corporate profits and strong AI server demand propelling stocks like Dell among the S&P 500's biggest winners, late-year holiday indicators signal cautious consumer spending. Higher borrowing costs and restrained household budgets could challenge broader U.S. equity valuations.",
+    "takeaways": [
+      {
+        "title": "AI Inflation Threatens Higher Rates",
+        "detail": "New York Fed President Williams cautioned that AI-driven demand is pushing prices higher and will likely require higher interest rates, while the Fed also rethinks its dot plot signaling. Tighter monetary policy and less predictable rate guidance can weigh on U.S. stock valuations and rate-sensitive sectors."
+      },
+      {
+        "title": "Big Bank Capital Rules Held",
+        "detail": "The Federal Reserve Board is keeping additional capital requirements for the largest and most complex banks at 2026 levels through December 31, 2027, pending final rule revisions. This extension provides major U.S. financial institutions with near-term regulatory certainty and supports banking stability."
+      },
+      {
+        "title": "Cautious Consumers Contrast Corporate Gains",
+        "detail": "Although strong AI server demand helped make Dell one of the S&P 500's biggest winners and corporate profits are booming, Christmas tree sales point to cautious shoppers. Softer consumer spending alongside Main Street strain could temper broader U.S. economic growth and retail equity performance."
+      }
+    ],
+    "sources": [
+      {
+        "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
+        "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html"
+      },
+      {
+        "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
+        "url": "https://www.cnbc.com/2026/12/18/fed-dot-plot-interest-rate-projections-2027.html"
+      },
+      {
+        "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+      },
+      {
+        "title": "Christmas tree indicator points to cautious consumer spending",
+        "url": "https://www.cnbc.com/2026/12/21/christmas-tree-sales-holiday-spending-2026.html"
+      },
+      {
+        "title": "How Dell’s stock defied the doubters to become one of the S&P 500’s biggest winners this year",
+        "url": "https://www.marketwatch.com/story/how-dells-stock-defied-the-doubters-to-become-one-of-the-s-p-500s-biggest-winners-this-year-aab24a51?mod=mw_rss_topstories"
+      }
+    ],
+    "date": "2026-12-22",
+    "generated_at_utc": "2026-12-22T15:59:21.378307+00:00"
+  },
+  {
     "headline": "Hawkish Fed Signals and AI Limits Pressure Markets",
     "summary": "U.S. stocks face mounting headwinds as Federal Reserve officials signal further tightening alongside fresh warnings over artificial intelligence spending and slowing consumer momentum. Following last week's quarter-percentage-point rate hike and November consumer prices holding at a 3.7% annual rate, St. Louis Fed President Musalem said Monday he sees \"a few more\" rate increases to curb inflation, echoing hawkish concerns from Fed officials Goolsbee and Waller. Meanwhile, the tech-heavy stock market faces pressure after JPMorgan Chase's M&A chief warned AI infrastructure spending could hit a ceiling next year. Additionally, an analyst cut revenue estimates for Nvidia over neocloud financing struggles, while a rare Nasdaq-100 pattern flashed historical bear-market risks alongside breakdown signs in Apple. Compounding these valuation and borrowing-cost worries for equities, November retail sales growth slowed to an 18-month low, and the U.S. budget deficit jumped 28% year-over-year on heavy debt financing burdens.",
     "takeaways": [
