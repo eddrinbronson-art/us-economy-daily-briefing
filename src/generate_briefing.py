@@ -2,6 +2,7 @@ import json
 import os
 import smtplib
 import sys
+import time
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -77,8 +78,10 @@ def generate_briefing_with_gemini(articles: list[dict], today_str: str) -> dict:
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    primary_model = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen").strip() or "gemini-4-hydrogen"
+    candidate_models = [primary_model]
+    if primary_model != "gemini-3.5-flash-lite":
+        candidate_models.append("gemini-3.5-flash-lite")
 
     articles_text = "\n\n".join(
         f"- [{a['source']}] {a['title']}\n  URL: {a['url']}\n  Published: {a['published']}\n  Snippet: {a['summary']}"
@@ -124,36 +127,75 @@ Rules:
 - Include 3 to 5 relevant sources from the provided list.
 """
 
-    resp = requests.post(
-        endpoint,
-        params={"key": api_key},
-        json={
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.2,
-                "responseMimeType": "application/json",
-            },
-        },
-        timeout=300,
-    )
-    if not resp.ok:
-        print(f"Gemini API error ({resp.status_code}): {resp.text}", file=sys.stderr)
-    resp.raise_for_status()
-    payload = resp.json()
+    last_error: Exception | None = None
+    transient_statuses = {429, 500, 502, 503, 504}
 
-    parts = payload["candidates"][0]["content"]["parts"]
-    text_parts = [p["text"] for p in parts if "text" in p and not p.get("thought")]
-    raw_text = (text_parts[-1] if text_parts else parts[-1]["text"]).strip()
-    if raw_text.startswith("```"):  
-        raw_text = raw_text.split("\n", 1)[1]  
-        if raw_text.endswith("```"):
-            raw_text = raw_text.rsplit("```", 1)[0]  
-        raw_text = raw_text.strip()  
+    for model in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(1, 4):
+            try:
+                print(f"Calling Gemini model '{model}' (attempt {attempt}/3)...")
+                resp = requests.post(
+                    endpoint,
+                    params={"key": api_key},
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.2,
+                            "responseMimeType": "application/json",
+                        },
+                    },
+                    timeout=300,
+                )
+                if resp.status_code in transient_statuses:
+                    print(
+                        f"Gemini temporary error ({resp.status_code}) on {model}: {resp.text[:300]}",
+                        file=sys.stderr,
+                    )
+                    last_error = requests.HTTPError(f"{resp.status_code} for {model}", response=resp)
+                    if attempt < 3:
+                        wait_s = 15 * attempt
+                        print(f"Waiting {wait_s}s before retrying {model}...", file=sys.stderr)
+                        time.sleep(wait_s)
+                    continue
 
-    data = json.loads(raw_text)  
-    data["date"] = today_str  
-    data["generated_at_utc"] = datetime.now(timezone.utc).isoformat()  
-    return data  
+                if not resp.ok:
+                    print(f"Gemini API error ({resp.status_code}) on {model}: {resp.text}", file=sys.stderr)
+                    resp.raise_for_status()
+
+                payload = resp.json()
+                parts = payload["candidates"][0]["content"]["parts"]
+                text_parts = [p["text"] for p in parts if "text" in p and not p.get("thought")]
+                raw_text = (text_parts[-1] if text_parts else parts[-1]["text"]).strip()
+                if raw_text.startswith("```"):  
+                    raw_text = raw_text.split("\n", 1)[1]  
+                    if raw_text.endswith("```"):
+                        raw_text = raw_text.rsplit("```", 1)[0]  
+                    raw_text = raw_text.strip()  
+
+                data = json.loads(raw_text)  
+                if not data.get("headline") or not data.get("summary") or len(data.get("takeaways", [])) != 3:  
+                    raise ValueError(f"Unexpected JSON structure from {model}: {raw_text[:300]}")  
+
+                data["date"] = today_str  
+                data["generated_at_utc"] = datetime.now(timezone.utc).isoformat()  
+                return data  
+
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError, json.JSONDecodeError, KeyError, IndexError, ValueError) as exc:  
+                print(f"Attempt {attempt}/3 failed on {model}: {exc}", file=sys.stderr)  
+                last_error = exc  
+                if attempt < 3:  
+                    wait_s = 15 * attempt  
+                    print(f"Waiting {wait_s}s before retrying {model}...", file=sys.stderr)  
+                    time.sleep(wait_s)  
+            except requests.HTTPError as exc:  
+                last_error = exc  
+                if resp.status_code == 404:  
+                    print(f"Model '{model}' not found (404); trying fallback if available.", file=sys.stderr)  
+                    break  
+                raise  
+
+    raise RuntimeError(f"All Gemini attempts failed. Last error: {last_error}")  
 
 
 def update_website_data(briefing: dict) -> None:  
