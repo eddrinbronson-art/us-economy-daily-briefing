@@ -138,7 +138,7 @@ Rules:
                 print(f"Calling Gemini model '{model}' (attempt {attempt}/3)...")
                 resp = requests.post(
                     endpoint,
-                    params={"key": api_key},
+                    headers={"x-goog-api-key": api_key},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
                         "generationConfig": {
