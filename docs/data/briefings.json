@@ -1,5 +1,47 @@
 [
   {
+    "headline": "Rising Inflation and Slowing Growth Rattle U.S. Markets",
+    "summary": "The U.S. economy and stock market are facing year-end pressure from rising inflation, slowing growth, and technical market warnings. First, the Federal Reserve's preferred inflation gauge showed core inflation accelerating to a three-year high, keeping pressure on borrowing costs following a recent Fed rate hike and prompting Trump to call the central bank the country's most dangerous enemy while demanding lower rates. Second, after posting its fastest growth pace in three years, the U.S. economy could see virtually no growth at the end of 2026, alongside signs of cautious holiday shoppers. Together, persistent price pressures and a potential growth slowdown are weighing on Wall Street. Major stock indexes are flashing caution, with the Dow and S&P 500 seeing their first death crosses since April 2025, which is a lagging chart signal where recent average prices drop below longer-term averages that analysts say is still worth watching heading into 2027.",
+    "takeaways": [
+      {
+        "title": "Stubborn inflation keeps borrowing costs high",
+        "detail": "Core prices rose at their fastest pace in three years, meaning everyday goods remain expensive and interest rates on loans, credit cards, and mortgages are unlikely to fall soon. Political friction over interest rates is also growing, adding uncertainty for businesses and investors."
+      },
+      {
+        "title": "Year-end economic growth could stall",
+        "detail": "After a strong stretch earlier in the year, the U.S. economy may show little to no growth at the end of 2026 as consumers become more cautious. Slower spending and growth can hurt company profits and make businesses more careful about hiring."
+      },
+      {
+        "title": "Stock indexes flash a warning sign",
+        "detail": "Both the Dow and S&P 500 hit a 'death cross,' meaning their recent short-term average prices fell below their longer-term averages. While this mostly reflects past declines rather than predicting the future, it signals weaker momentum in retirement accounts and stock portfolios."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+      },
+      {
+        "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+        "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+      },
+      {
+        "title": "Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled.",
+        "url": "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories"
+      },
+      {
+        "title": "Dow and S&P 500 see their first ‘death crosses’ since April 2025",
+        "url": "https://www.marketwatch.com/story/dow-and-s-p-500-are-on-track-for-their-first-death-crosses-since-april-2025-6021fc3f?mod=mw_rss_topstories"
+      },
+      {
+        "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+      }
+    ],
+    "date": "2026-12-29",
+    "generated_at_utc": "2026-12-29T22:44:55.014766+00:00"
+  },
+  {
     "headline": "Inflation Concerns and AI Growth Shape Markets",
     "summary": "The U.S. economy navigates evolving monetary policy and technological shifts as central bankers address future price stability. New York Fed President Williams recently highlighted that artificial intelligence-driven economic demand could necessitate higher interest rates to combat inflation. Meanwhile, the Federal Reserve is contemplating updates to how it signals monetary policy changes, potentially moving away from the traditional dot plot projections. In the corporate sector, technology demand remains exceptionally robust, allowing companies like Dell to overcome elevated chip costs and a sluggish PC market through strong AI server sales to become a major market winner. These developments underscore how emerging technology is simultaneously driving economic growth and complicating inflation forecasts for the central bank. Together, these factors influence borrowing costs, corporate valuations, and investor sentiment across the broader U.S. stock market as market participants anticipate future policy adjustments.",
     "takeaways": [
