@@ -1,5 +1,47 @@
 [
   {
+    "headline": "Rising Inflation and Fed Rate Hikes Cloud 2027 Outlook",
+    "summary": "Heading into 2027, the U.S. economy and stock market face mounting pressure from stubborn inflation and tighter monetary policy. Minutes from the Federal Reserve's December meeting revealed that officials expect more interest rate hikes ahead, with some policymakers open to larger increases. This stance, which drew sharp criticism from Trump calling for lower rates and left prediction market traders split on 2027 rate forecasts, follows data showing core inflation accelerated to a three-year high on the Fed's preferred PCE measure. Meanwhile, global economic headwinds are intensifying for U.S. companies and investors. The European Central Bank followed the Fed with a rate hike, Japan raised rates to a 31-year high, and China's factory activity contracted for a third straight month. Together, rising global borrowing costs and sluggish overseas manufacturing create challenges for corporate earnings and could weigh on U.S. stock prices as investors navigate an uncertain rate environment.",
+    "takeaways": [
+      {
+        "title": "More Fed Rate Hikes Ahead",
+        "detail": "Federal Reserve officials signaled that borrowing costs could keep rising in 2027, even as Trump urged lower rates. For everyday Americans, this means loans, mortgages, and credit card debt may stay expensive while stock investors brace for tighter financial conditions."
+      },
+      {
+        "title": "Stubborn Inflation Pressures Household Budgets",
+        "detail": "The Fed's main inflation gauge showed core prices, which strip out volatile food and energy costs, climbing to a three-year high. Persistent price increases squeeze family budgets and give the central bank less room to lower interest rates."
+      },
+      {
+        "title": "Global Slowdowns and Higher Rates",
+        "detail": "Europe and Japan are also raising interest rates while China's factories shrank for a third straight month. Because many big U.S. companies sell products worldwide, slower overseas demand and higher foreign borrowing costs can hurt American corporate profits."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+        "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
+      },
+      {
+        "title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows",
+        "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+      },
+      {
+        "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+        "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+      },
+      {
+        "title": "European Central Bank follows Fed with rate hike after surprise UK hold",
+        "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+      },
+      {
+        "title": "China's factory activity contracts for a third straight month",
+        "url": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html"
+      }
+    ],
+    "date": "2027-01-01",
+    "generated_at_utc": "2027-01-01T18:58:08.361174+00:00"
+  },
+  {
     "headline": "Rate Hikes, High Inflation, and Bond Warnings Loom",
     "summary": "As 2026 ends, rising inflation, higher interest rates, and bond market warnings are shaping the outlook for the U.S. economy and stock market. Newly released minutes from the Federal Reserve's December 8-9 meeting reveal that officials expect more rate hikes ahead, with some open to larger increases. Prediction market traders are split on whether the central bank will raise rates by 25, 50, or 75 basis points next year. That outlook follows a report showing core inflation on the Fed's preferred gauge accelerated to a three-year high, even as President Trump sharply criticized the Fed and called for lower rates. At the same time, the bond market is flashing a 5% warning for stocks and the broader economy ahead of 2027, with one economist cautioning that something will eventually crack. Together, persistent price pressures and rising borrowing costs signal a challenging start for stock investors in 2027.",
     "takeaways": [
